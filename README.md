@@ -97,3 +97,30 @@ You can immediately test all roles using these seeded accounts:
   git push origin main
   ```
 * **Never commit `.env` or `vendor/`** — Laravel's `.gitignore` already excludes them automatically.
+
+# Project Implementation Status
+
+Here is an overview of what has been completed in the codebase and what remains for our final submission.
+
+## Completed Technical Requirements
+
+| Requirement | Status | Where It Lives in the Code |
+| :--- | :--- | :--- |
+| **Laravel 12/13 + MySQL** | ✅ Done | Standard Laravel MVC, Eloquent ORM, and MySQL migrations (`database/migrations/`), plus exported database dump (`laraveldb.sql`). |
+| **No Livewire / Filament** | ✅ Done | Pure Blade templates, Controllers, and Bootstrap 5 CDN—zero Livewire/Filament packages. |
+| **Minimum 4 Main CRUD Features** | ✅ Done | **1.** Items/Equipment (`ItemController`)<br>**2.** Categories (`CategoryController`)<br>**3.** Users/Members (`UserController`)<br>**4.** Announcements/Rules (`AnnouncementController`) |
+| **Minimum 1 Transaction Feature** | ✅ Done | **Borrowing & Returning** (`BorrowingController`) with `DB::transaction` and `lockForUpdate()` atomic stock updates. |
+| **Auth & Role Middleware** | ✅ Done | `AuthController` + `RoleMiddleware` (`role:admin,member` and `role:admin`), plus suspended account check. |
+| **Form Validation & Notifications** | ✅ Done | `$request->validate()` + `@error` / `old()` in all forms, and dismissible `session('success')` / `session('error')` alerts in `layouts/app.blade.php`. |
+| **Responsive & Mobile-Friendly UI** | ✅ Done | Bootstrap 5 grid (`row`, `col-md-*`), collapsible navbar, and `table-responsive` wrappers across all views. |
+| **2-Language Localization (`en` & `id`)** | ✅ Done | `lang/en/` and `lang/id/` (`messages.php` + `validation.php`), `SetLocaleMiddleware`, and the `/lang/{locale}` switcher. |
+
+## Remaining Non-Code Deliverables (To-Do)
+
+* [ ] **User Testing & Feedback:** Test the live app with classmates/UKM members and collect feedback for our final evaluation.
+* [ ] **PDF User Manual:** Write the User Manual PDF containing:
+  * Application description
+  * Main features
+  * Installation & usage guide
+  * Application screenshots (including MySQL table proof)
+* [ ] **Final GitHub Check:** Ensure the latest source code, exported `.sql` database file, and PDF User Manual are all pushed to GitHub.
